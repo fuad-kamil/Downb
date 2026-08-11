@@ -93,3 +93,19 @@ bot.launch()
 
 process.once('SIGINT', () => bot.stop('SIGINT'));
 process.once('SIGTERM', () => bot.stop('SIGTERM'));
+
+// --- Minimal HTTP server for hosting platforms (Render requires at least one bound port) ---
+try {
+    const express = require('express');
+    const app = express();
+
+    app.get('/', (req, res) => res.send('OK'));
+    app.get('/health', (req, res) => res.json({ status: 'ok' }));
+
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log(`HTTP server listening on port ${PORT}`);
+    });
+} catch (e) {
+    console.warn('Express not available, skipping HTTP server. Install express to enable it.');
+}

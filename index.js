@@ -10,8 +10,8 @@ const CHECK_MEMBERSHIP = process.env.CHECK_MEMBERSHIP !== 'false';
 const CHANNEL_ID = CHANNEL.match(/^[-\d]+$/)
     ? CHANNEL
     : CHANNEL.startsWith('@')
-    ? CHANNEL
-    : `@${CHANNEL}`;
+        ? CHANNEL
+        : `@${CHANNEL}`;
 
 // ---------- HELPERS ----------
 const encodeUserId = (id) => Buffer.from(String(id)).toString('base64');
@@ -87,7 +87,11 @@ bot.on('message', (ctx) => {
 });
 
 // ---------- START ----------
-bot.launch()
+console.log('BOT_TOKEN configured:', !!process.env.BOT_TOKEN);
+console.log('FRONTEND_URL:', FRONTEND);
+console.log('CHECK_MEMBERSHIP:', CHECK_MEMBERSHIP);
+
+bot.launch({ polling: true })
     .then(() => console.log('Bot started!'))
     .catch((err) => console.error('Bot failed to start', err));
 
